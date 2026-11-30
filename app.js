@@ -1,3 +1,4 @@
+window.__bcLoaded=true;
 {
 const API=window.BC_API||"";
 const BADGE="icons/badge.png",PHOTO="icons/campus.jpg";
@@ -316,6 +317,6 @@ async function boot(){
   const b=document.createElement("div");b.className="inst";b.innerHTML=`<span style="font-size:22px">🔔</span><b>開啟通知，有新通報時手機也會提醒您（需開著守護站）。</b><button class="btn sm">開啟</button>`;
   b.querySelector("button").onclick=async()=>{try{await Notification.requestPermission()}catch(e){}b.remove()};$("main .wrap").prepend(b)}
 }
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-boot();
+try{if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+boot().catch(e=>{const b=document.getElementById("boot")||document.getElementById("app");if(b)b.innerHTML="<p style=\"padding:40px 20px;color:#c62a2a;text-align:center\">程式錯誤："+String(e&&e.message||e).replace(/[<>&]/g,"")+"（請截圖給生教組）</p>"});
 }

@@ -131,8 +131,10 @@ textarea{min-height:240px;font-family:inherit;line-height:1.6}
 <body>
 <div id="app"><p id="boot" style="padding:40px 20px;text-align:center;color:#8a93ad;font-size:16px">北辰星光守護站載入中…</p></div>
 <script>
-window.addEventListener("error",function(e){var b=document.getElementById("boot");if(b){b.style.color="#c62a2a";b.textContent="載入失敗："+(e.message||"未知錯誤")+"（請截圖給生教組）";}});
-setTimeout(function(){var b=document.getElementById("boot");if(b&&b.textContent.indexOf("載入中")>=0){b.textContent="載入時間過長，請按重新整理，或改用 Safari 開啟。（請截圖給生教組）";}},8000);
+function bcFail(m){var b=document.getElementById("boot");if(b){b.style.color="#c62a2a";b.textContent="載入失敗："+m+"（請截圖給生教組）";}}
+window.addEventListener("error",function(e){bcFail((e.message||"未知錯誤")+(e.filename?" @"+e.filename.split("/").pop()+":"+e.lineno:""));});
+window.addEventListener("unhandledrejection",function(e){bcFail("非同步錯誤 "+(e.reason&&e.reason.message||e.reason));});
+setTimeout(function(){var b=document.getElementById("boot");if(b&&b.textContent.indexOf("載入中")>=0){b.textContent="載入時間過長，請按重新整理，或改用 Safari 開啟。［app:"+(window.__bcLoaded?"有":"無")+" cfg:"+(window.BC_API?"有":"無")+" sw:"+(navigator.serviceWorker&&navigator.serviceWorker.controller?"有":"無")+"］（請截圖給生教組）";}},8000);
 </script>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <script src="config.js"></script>
