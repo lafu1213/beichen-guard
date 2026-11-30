@@ -1,5 +1,5 @@
 // 北辰星光守護站 service worker：讓 APP 可以安裝，並快取畫面檔案（資料一律即時從伺服器取得）
-const V = 'bc-v2';
+const V = 'bc-v3';
 const SHELL = ['./', 'index.html', 'app.js', 'config.js', 'install.html', 'manifest.webmanifest',
   'icons/badge.png', 'icons/campus.jpg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });

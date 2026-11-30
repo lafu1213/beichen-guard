@@ -13,8 +13,6 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday school tool, warm but orderly
    IDEA the school's own space theme: night sky over the UFO tower, each report a star that needs tending
@@ -34,7 +32,7 @@
 [hidden]{display:none!important}
 img{max-width:100%}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
 .gut{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -131,7 +129,11 @@ textarea{min-height:240px;font-family:inherit;line-height:1.6}
 </style>
 </head>
 <body>
-<div id="app"></div>
+<div id="app"><p id="boot" style="padding:40px 20px;text-align:center;color:#8a93ad;font-size:16px">北辰星光守護站載入中…</p></div>
+<script>
+window.addEventListener("error",function(e){var b=document.getElementById("boot");if(b){b.style.color="#c62a2a";b.textContent="載入失敗："+(e.message||"未知錯誤")+"（請截圖給生教組）";}});
+setTimeout(function(){var b=document.getElementById("boot");if(b&&b.textContent.indexOf("載入中")>=0){b.textContent="載入時間過長，請按重新整理，或改用 Safari 開啟。（請截圖給生教組）";}},8000);
+</script>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <script src="config.js"></script>
 <script src="app.js"></script>
