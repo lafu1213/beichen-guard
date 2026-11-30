@@ -2,7 +2,8 @@
 const API=window.BC_API||"";
 const BADGE="icons/badge.png",PHOTO="icons/campus.jpg";
 const ADMIN_TITLES=["校長","教務主任","學務主任","總務主任","輔導主任","系統設計者"];
-const POPUP_ALL=["學務主任","系統設計者"];
+const POPUP_ALL=["學務主任"];
+const ownTs=new Set();
 const CAN_DELETE=["學務主任","系統設計者"];
 const SEMS=[{k:"115-1",n:"115 上學期",a:"2026-12-01",b:"2027-01-20"},{k:"115-2",n:"115 下學期",a:"2027-01-21",b:"2027-06-30"}];
 const CATS={safe:"安全",talk:"言語",fight:"衝突",zone:"場域",order:"秩序",other:"其他"};
@@ -160,6 +161,7 @@ async function submit(e){
  try{
   const j=await api("add",{students:studs,behavior:beh,cat:catOf(beh),loc:loc||"",note:$("#note").value.trim(),teacher});
   msg.className="msg ok";msg.textContent=`已送出 ${j.n} 筆（${hm(j.ts)}），導師與學務處會收到通知。`;
+  ownTs.add(j.ts);sentToast(studs,beh,loc,teacher,j.ts);
   S.rows=[{}];$("#note").value="";$("#beh").value="";$("#behO").hidden=true;$("#loc").value="";$("#locO").hidden=true;drawRows();
   await poll();
  }catch(err){msg.textContent=err&&err.code==="noapi"?"系統尚未設定資料連線。":"送出失敗，請檢查網路後再按一次。"}
@@ -266,6 +268,14 @@ function unread(){const last=store.get(seenKey())||0;return S.month.filter(r=>po
 function markSeen(){if(!S.me)return;const mx=Math.max(store.get(seenKey())||0,...S.month.filter(popupOk).map(r=>r.ts));store.set(seenKey(),mx);updBell()}
 function updBell(){const b=$("#bell");if(!b)return;const n=unread().length;b.hidden=!n;b.textContent=`🔔 ${n} 則新通報`;
  try{n?navigator.setAppBadge?.(n):navigator.clearAppBadge?.()}catch(e){}}
+function sentToast(studs,beh,loc,teacher,ts){
+ const box=$("#toasts");if(box.children.length>=4)box.lastElementChild.remove();
+ const el=document.createElement("div");el.className="toast"+(catOf(beh)==="fight"?" hot":"");
+ const who=[...new Set(studs.map(s=>s.cls))].map(c=>c+" 導師").join("、");
+ el.innerHTML=`<div class="h"><span>✅ 通報已送出</span><span style="font-weight:500;color:var(--mute);font-size:14px">${hm(ts)}</span></div><p>${studs.map(s=>esc(s.cls)+" "+esc(mask(s.name))).join("、")}　<span class="chip k-${catOf(beh)}">${esc(beh)}</span>${loc?" · "+esc(loc):""}</p><p style="color:var(--mute)">已通知：${esc(who)}、學務主任</p><button class="btn sm alt">我知道了</button>`;
+ el.querySelector("button").onclick=()=>el.remove();
+ box.prepend(el);setTimeout(()=>{if(el.isConnected)el.remove()},15000);
+}
 function toast(r){
  const box=$("#toasts");if(box.children.length>=4)box.lastElementChild.remove();
  const el=document.createElement("div");el.className="toast"+(r.cat==="fight"?" hot":"");
@@ -287,7 +297,7 @@ async function poll(){
  const since=Math.max(0,...S.month.map(r=>r.ts));
  try{const j=await api("list",{from:curMonth+"-01",to:curMonth+"-31",since});S.stale=false;
   const ids=new Set(S.month.map(r=>r.id));const fresh=j.rows.filter(r=>!ids.has(r.id));
-  if(fresh.length){S.month=S.month.concat(fresh);const last=store.get(seenKey())||0;fresh.filter(r=>popupOk(r)&&r.ts>last).forEach(toast);
+  if(fresh.length){S.month=S.month.concat(fresh);const last=store.get(seenKey())||0;fresh.filter(r=>popupOk(r)&&r.ts>last&&!ownTs.has(r.ts)).forEach(toast);
    if(S.tab==="report"){drawMine();updBell()}else if(S.tab==="today")view();else updBell()}
  }catch(e){S.stale=true}
 }
