@@ -120,7 +120,7 @@ function vReport(v){
  <label class="f" for="tname">通報老師</label><input type="text" id="tname" value="${esc(S.me.name)}">
  <div class="auto">🕒 通報時間：<b id="clock"></b>（自動）</div>
  <button class="btn" type="submit" id="send">送出通報</button><div class="msg" id="rmsg"></div>
- ${!S.roster?`<p class="note">正在載入學生名單…</p>`:""}
+ ${!S.roster?`<p class="note" id="rnote">正在載入學生名單…</p>`:""}
  </form>
  <section><h2 style="margin-bottom:12px">我今天的通報</h2><div class="feed" id="mine"></div></section></div>`;
  const tick=()=>{const c=$("#clock");if(c){const d=new Date();c.textContent=`${d.getMonth()+1}/${d.getDate()} ${hm(d)}`}};tick();clearInterval(S.clk);S.clk=setInterval(tick,15000);
@@ -276,7 +276,7 @@ function toast(r){
 }
 
 /* ---------- data ---------- */
-async function loadRoster(){try{const j=await api("roster");S.roster=j.roster;store.set("bc_roster",j.roster);if(S.tab==="report")drawRows();if(S.tab==="admin")view()}catch(e){}}
+async function loadRoster(){try{const j=await api("roster");S.roster=j.roster;store.set("bc_roster",j.roster);$("#rnote")?.remove();if(S.tab==="report")drawRows();if(S.tab==="admin")view()}catch(e){}}
 async function fullLoad(){
  curMonth=mkey(new Date());
  try{const j=await api("list",{from:curMonth+"-01",to:curMonth+"-31"});S.month=j.rows;S.loaded=true;S.stale=false;return true}catch(e){S.stale=true;S.loaded=true;return false}
