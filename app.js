@@ -1,5 +1,6 @@
 window.__bcLoaded=true;
-{
+(function(){
+"use strict";
 const API=window.BC_API||"";
 const BADGE="icons/badge.png",PHOTO="icons/campus.jpg";
 const ADMIN_TITLES=["校長","教務主任","學務主任","總務主任","輔導主任","系統設計者"];
@@ -319,4 +320,5 @@ async function boot(){
 }
 try{if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 boot().catch(e=>{const b=document.getElementById("boot")||document.getElementById("app");if(b)b.innerHTML="<p style=\"padding:40px 20px;color:#c62a2a;text-align:center\">程式錯誤："+String(e&&e.message||e).replace(/[<>&]/g,"")+"（請截圖給生教組）</p>"});
-}
+
+})();
