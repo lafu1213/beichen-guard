@@ -1,4 +1,4 @@
-window.__bcLoaded=true;
+window.__bcLoaded=true;window.BC_VER="5";
 (function(){
 "use strict";
 const API=window.BC_API||"";
@@ -319,6 +319,6 @@ async function boot(){
   b.querySelector("button").onclick=async()=>{try{await Notification.requestPermission()}catch(e){}b.remove()};$("main .wrap").prepend(b)}
 }
 try{if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
-boot().catch(e=>{const b=document.getElementById("boot")||document.getElementById("app");if(b)b.innerHTML="<p style=\"padding:40px 20px;color:#c62a2a;text-align:center\">程式錯誤："+String(e&&e.message||e).replace(/[<>&]/g,"")+"（請截圖給生教組）</p>"});
+boot().catch(e=>{const b=document.getElementById("boot")||document.getElementById("app");if(b)b.innerHTML="<p style=\"padding:40px 20px;color:#c62a2a;text-align:center\">程式錯誤："+String(e&&e.message||e).replace(/[<>&]/g,"")+"［版本 5］（請截圖給生教組）</p>"});
 
 })();
